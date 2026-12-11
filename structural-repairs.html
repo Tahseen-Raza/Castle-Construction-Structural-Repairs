@@ -18,9 +18,30 @@
     .contact{padding:74px 0;background:var(--deep);color:#fff}.contact .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px}.contact h2{font-size:clamp(33px,4vw,51px);max-width:650px}.contact p{color:#bdcecd;margin-top:12px}.contact-actions{display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0}.footer{background:#061a20;color:#aebfbe;padding:64px 0 22px}.footer-grid{display:grid;grid-template-columns:1.45fr 1fr 1fr 1.2fr;gap:42px;padding-bottom:52px;border-bottom:1px solid #ffffff1b}.footer-brand p{font-size:13px;max-width:285px;margin:21px 0;color:#91a8a7}.footer-title{font-size:10px;color:var(--lime);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}.footer-links{display:grid;gap:10px;font-size:13px}.footer-links a:hover{color:var(--lime)}.contact-info{display:grid;gap:10px;font-size:13px}.contact-info strong{font:700 18px 'Space Grotesk';color:#fff}.bottom{display:flex;justify-content:space-between;padding-top:20px;font-size:11px;gap:15px}.bottom span:last-child{color:#71898a}
     @media(max-width:900px){.wrap{width:calc(100% - 40px)}.nav{gap:14px}.header .btn{display:none}.intro-grid,.method-grid{grid-template-columns:1fr;gap:25px}.intro-copy{padding:0}.services-grid{grid-template-columns:1fr 1fr}.sector-grid{grid-template-columns:1fr 1fr}.sector:nth-child(2){border-right:0}.projects{grid-template-columns:1fr}.project-stack{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}.hero-note{width:48%}}
      @media(max-width:620px){.wrap{width:calc(100% - 32px)}.notice .wrap{min-height:43px;font-size:10px}.notice span{display:none}.header .wrap{height:70px}.menu{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;padding:20px 16px;background:var(--deep);flex-direction:column;align-items:flex-start;box-shadow:0 10px 20px #001b3625}.nav.open{display:flex}.hero,.hero .wrap{min-height:580px}.hero .wrap{padding:55px 0;align-items:flex-start}.hero h1{font-size:46px}.hero p{font-size:16px}.hero-note{width:100%;padding:17px 20px}.intro,.services,.sectors,.work,.method{padding:62px 0}.stats{margin-top:45px}.stats strong{font-size:28px}.stats span{font-size:10px}.head{display:block;margin-bottom:28px}.head>p{margin-top:18px}.services-grid,.sector-grid{grid-template-columns:1fr}.service{min-height:285px}.sector{border-right:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0}.sector h3{margin:18px 0 8px}.project-stack{grid-template-columns:1fr}.project,.project.small{min-height:260px}.contact .wrap{display:block}.contact-actions{margin-top:25px}.footer-grid{grid-template-columns:1fr 1fr;gap:34px 20px}.footer-grid>div:first-child{grid-column:1/-1}.bottom{display:block}.bottom span{display:block;margin-top:8px}.callout{padding:28px}}
+     /* Motion layer: the content remains fully usable when JavaScript is unavailable. */
+     :root{--motion-ease:cubic-bezier(.22,.61,.36,1)}
+     .scroll-progress{position:fixed;top:0;left:0;z-index:50;width:100%;height:3px;background:var(--lime);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+     .page-wipe{position:fixed;inset:0;z-index:100;background:var(--deep);transform:scaleY(0);transform-origin:top;pointer-events:none;transition:transform .7s var(--motion-ease)}
+     body.is-leaving .page-wipe{transform:scaleY(1);transform-origin:bottom}
+     body.motion-ready .reveal-target{opacity:0;transform:translateY(30px);transition:opacity .85s var(--motion-ease),transform .85s var(--motion-ease);transition-delay:var(--reveal-delay,0ms)}
+     body.motion-ready .reveal-target.is-visible{opacity:1;transform:none}
+     body.motion-ready .hero:before{transform:scale(1.08);transition:transform 1.8s var(--motion-ease)}
+     body.motion-ready .hero.is-entered:before{transform:scale(1.01)}
+     body.motion-ready .hero-copy .eyebrow{transition-delay:.12s}
+     body.motion-ready .hero-copy h1{transition-delay:.22s}
+     body.motion-ready .hero-copy p{transition-delay:.34s}
+     body.motion-ready .hero-copy .actions{transition-delay:.46s}
+     .service,.sector,.project{transition:transform .55s var(--motion-ease),box-shadow .55s var(--motion-ease)}
+     .service:hover,.sector:hover{transform:translateY(-7px);box-shadow:0 16px 32px #08252c2b}
+     .project:hover{transform:translateY(-4px)}
+     .method .callout{transition:transform .55s var(--motion-ease),box-shadow .55s var(--motion-ease)}
+     .method .callout:hover{transform:translateY(-6px);box-shadow:0 18px 34px #08252c24}
+     .header.is-scrolled{box-shadow:0 8px 24px #00000030}
+     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page-wipe{transition:none}body.motion-ready .reveal-target{opacity:1;transform:none;transition:none}body.motion-ready .hero:before{transform:none;transition:none}.service,.sector,.project,.method .callout{transition:none}}
   </style>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div><div class="page-wipe" aria-hidden="true"></div>
   <div class="notice"><div class="wrap"><span>Evidence-led structural repair for complex built assets</span><a href="#contact">Talk to a specialist today ↗</a></div></div>
   <header class="header"><div class="wrap"><a class="brand" href="#top"><i class="mark"></i><span>STRUCTURAL<br>REPAIRS</span></a><button class="menu" aria-label="Open menu" aria-expanded="false">☰</button><nav class="nav"><a href="#services">Services</a><a href="#sectors">Sectors</a><a href="#work">Projects</a><a href="#method">How we work</a><a href="#contact">Contact</a><a href="index.html">Residential repairs ↗</a><a class="btn" href="#contact">Make an enquiry</a></nav></div></header>
   <main id="top">
@@ -33,5 +54,34 @@
     <section class="contact" id="contact"><div class="wrap"><div><h2>Make a better decision about your structure.</h2><p>Commercial, industrial, infrastructure or heritage enquiry? We respond within one working day.</p></div><div class="contact-actions"><a class="btn" href="mailto:hello@structuralrepairs.example">Email our team</a><a class="btn alt" href="tel:+443005550182">Call 0300 555 0182</a></div></div></section>
   </main>
   <footer class="footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="#top"><i class="mark"></i><span>STRUCTURAL<br>REPAIRS</span></a><p>Specialist engineering contractors for diagnostics, repair and strengthening of complex built assets.</p><a href="index.html">Looking for residential repairs? ↗</a></div><div><div class="footer-title">Expertise</div><div class="footer-links"><a href="#services">Structural diagnostics</a><a href="#services">Concrete repair</a><a href="#services">Corrosion surveys</a><a href="#services">Carbon fibre strengthening</a><a href="#services">Resin injection</a></div></div><div><div class="footer-title">Explore</div><div class="footer-links"><a href="#sectors">Sectors</a><a href="#work">Projects</a><a href="#method">How we work</a><a href="#contact">Contact us</a><a href="index.html">Residential repairs</a></div></div><div><div class="footer-title">Get in touch</div><div class="contact-info"><strong>0300 555 0182</strong><a href="mailto:hello@structuralrepairs.example">hello@structuralrepairs.example</a><span>46 The Arches, Alma Road<br>Windsor, England, SL4 1QZ</span></div></div></div><div class="bottom"><span>© 2026 Structural Repair Solutions Ltd. All rights reserved.</span><span>Privacy · Terms · Cookie policy</span></div></div></footer>
-  <script>const menu=document.querySelector('.menu'),nav=document.querySelector('.nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));</script>
+  <script>
+    (()=>{
+      const body=document.body,menu=document.querySelector('.menu'),nav=document.querySelector('.nav');
+      const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets=document.querySelectorAll('.hero-copy > *, .hero-note, .intro-grid > *, .stats, .head > *, .service, .sector, .project, .method-copy > *, .callout, .contact .wrap > *, .footer-grid > *');
+      targets.forEach(el=>{const siblings=[...el.parentElement.children],i=Math.min(Math.max(siblings.indexOf(el),0),4);el.classList.add('reveal-target');el.style.setProperty('--reveal-delay',`${i*75}ms`)});
+      body.classList.add('motion-ready');
+      const show=(el)=>el.classList.add('is-visible');
+      if(reduce) targets.forEach(show);
+      else if('IntersectionObserver' in window){
+        const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){show(entry.target);observer.unobserve(entry.target)}}),{threshold:.14,rootMargin:'0px 0px -8%'});
+        targets.forEach(el=>observer.observe(el));
+      }else targets.forEach(show);
+      const hero=document.querySelector('.hero');
+      requestAnimationFrame(()=>hero.classList.add('is-entered'));
+      const progress=document.querySelector('.scroll-progress');
+      const updateScroll=()=>{
+        const max=document.documentElement.scrollHeight-window.innerHeight;
+        progress.style.transform=`scaleX(${max>0?window.scrollY/max:0})`;
+        document.querySelector('.header').classList.toggle('is-scrolled',window.scrollY>20);
+      };
+      addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+      menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open)});
+      nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+      document.querySelectorAll('a[href$=".html"]').forEach(link=>link.addEventListener('click',event=>{
+        if(reduce||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();body.classList.add('is-leaving');setTimeout(()=>{window.location.href=link.href},650);
+      }));
+    })();
+  </script>
 </body></html>

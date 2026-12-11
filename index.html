@@ -17,9 +17,30 @@
     footer{background:#081d30;color:#adc0c6;padding:62px 0 22px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:42px;padding-bottom:52px;border-bottom:1px solid #ffffff1e}.footer-brand .brand{color:#fff}.footer-brand p{font-size:13px;max-width:280px;margin:20px 0;color:#94aab0}.footer-title{color:var(--gold);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:18px}.footer-links{display:grid;gap:10px;font-size:13px}.footer-links a:hover{color:var(--gold)}.contact-info{display:grid;gap:10px;font-size:13px}.contact-info strong{font:700 18px 'Space Grotesk';color:#fff}.footer-bottom{display:flex;justify-content:space-between;padding-top:20px;font-size:11px;gap:15px}.footer-bottom span:last-child{color:#708b93}
     @media(max-width:900px){.wrap{width:calc(100% - 40px)}.nav{gap:14px}.header .btn{display:none}.intro-grid,.story-grid{grid-template-columns:1fr;gap:25px}.intro-copy{padding:0}.cards{grid-template-columns:1fr 1fr}.story-image{height:380px}.process-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.hero-note{width:48%}}
      @media(max-width:620px){.wrap{width:calc(100% - 32px)}.top .wrap{min-height:43px;font-size:10px}.top span{display:none}.header .wrap{height:70px}.menu{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;padding:20px 16px;background:#fff;flex-direction:column;align-items:flex-start;box-shadow:0 10px 20px #0b274122}.nav.open{display:flex}.hero,.hero .wrap{min-height:580px}.hero .wrap{padding:55px 0;align-items:flex-start}.hero h1{font-size:46px}.hero p{font-size:16px}.hero-note{width:100%;padding:17px 20px}.intro,.services,.story,.process{padding:62px 0}.facts{margin-top:45px}.fact strong{font-size:28px}.fact span{font-size:10px}.head{display:block;margin-bottom:28px}.head>p{margin-top:18px}.cards{grid-template-columns:1fr}.card{min-height:270px}.story-image{height:270px}.story-image:after{right:0}.checks{grid-template-columns:1fr}.quote .wrap{display:block}.quote .btn{margin-top:25px}.footer-grid{grid-template-columns:1fr 1fr;gap:34px 20px}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:8px}}
+     /* Motion layer: the content remains fully usable when JavaScript is unavailable. */
+     :root{--motion-ease:cubic-bezier(.22,.61,.36,1)}
+     .scroll-progress{position:fixed;top:0;left:0;z-index:50;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+     .page-wipe{position:fixed;inset:0;z-index:100;background:var(--navy);transform:scaleY(0);transform-origin:top;pointer-events:none;transition:transform .7s var(--motion-ease)}
+     body.is-leaving .page-wipe{transform:scaleY(1);transform-origin:bottom}
+     body.motion-ready .reveal-target{opacity:0;transform:translateY(30px);transition:opacity .85s var(--motion-ease),transform .85s var(--motion-ease);transition-delay:var(--reveal-delay,0ms)}
+     body.motion-ready .reveal-target.is-visible{opacity:1;transform:none}
+     body.motion-ready .hero:before{transform:scale(1.08);transition:transform 1.8s var(--motion-ease)}
+     body.motion-ready .hero.is-entered:before{transform:scale(1.01)}
+     body.motion-ready .hero-copy .eyebrow{transition-delay:.12s}
+     body.motion-ready .hero-copy h1{transition-delay:.22s}
+     body.motion-ready .hero-copy p{transition-delay:.34s}
+     body.motion-ready .hero-copy .actions{transition-delay:.46s}
+     .card,.process-item,.project,.sector{transition:transform .55s var(--motion-ease),box-shadow .55s var(--motion-ease)}
+     .card:hover,.process-item:hover,.sector:hover{transform:translateY(-7px);box-shadow:0 16px 32px #17354c18}
+     .project:hover{transform:translateY(-4px)}
+     .story-image img{transition:transform 1.2s var(--motion-ease)}
+     .story-image:hover img{transform:scale(1.045)}
+     .header.is-scrolled{box-shadow:0 8px 24px #0b274122}
+     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page-wipe{transition:none}body.motion-ready .reveal-target{opacity:1;transform:none;transition:none}body.motion-ready .hero:before{transform:none;transition:none}.card,.process-item,.project,.sector,.story-image img{transition:none}}
   </style>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div><div class="page-wipe" aria-hidden="true"></div>
   <div class="top"><div class="wrap"><span>Making your dream a reality since 1989</span><a href="#contact">Call for a free estimate: (301) 555-0189</a></div></div>
   <header class="header"><div class="wrap"><a class="brand" href="#top"><i class="castle"></i><span>CASTLE<br>CONSTRUCTION</span></a><button class="menu" aria-label="Open menu" aria-expanded="false">☰</button><nav class="nav"><a href="#services">Services</a><a href="#about">About us</a><a href="#process">How it works</a><a href="#contact">Contact</a><a href="structural-repairs.html">Commercial repairs ↗</a><a class="btn" href="#contact">Free estimate</a></nav></div></header>
   <main id="top">
@@ -31,5 +52,34 @@
     <section class="quote" id="contact"><div class="wrap"><div><h2>Not sure where to start?</h2><p>Send us a few details about your repair. We will get back to you with a clear next step.</p></div><a class="btn" href="mailto:hello@castleconstruction.example">Email for a free estimate</a></div></section>
   </main>
   <footer><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="#top"><i class="castle"></i><span>CASTLE<br>CONSTRUCTION</span></a><p>Local home improvement and structural repair services built on quality, integrity and personal service.</p><a href="structural-repairs.html">Looking for commercial repairs? ↗</a></div><div><div class="footer-title">Services</div><div class="footer-links"><a href="#services">Termite damage repair</a><a href="#services">Structural repairs</a><a href="#services">Kitchen & bath</a><a href="#services">Additions</a><a href="#services">Handyman services</a></div></div><div><div class="footer-title">Company</div><div class="footer-links"><a href="#about">About us</a><a href="#process">How it works</a><a href="#contact">Free estimate</a><a href="structural-repairs.html">Commercial repairs</a></div></div><div><div class="footer-title">Contact</div><div class="contact-info"><strong>(301) 555-0189</strong><a href="mailto:hello@castleconstruction.example">hello@castleconstruction.example</a><span>Frederick, Maryland<br>Mon–Fri · 9am–5pm</span></div></div></div><div class="footer-bottom"><span>© 2026 Castle Construction. All rights reserved.</span><span>Privacy · Terms · Site map</span></div></div></footer>
-  <script>const menu=document.querySelector('.menu'),nav=document.querySelector('.nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));</script>
+  <script>
+    (()=>{
+      const body=document.body,menu=document.querySelector('.menu'),nav=document.querySelector('.nav');
+      const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets=document.querySelectorAll('.hero-copy > *, .hero-note, .intro-grid > *, .facts, .head > *, .card, .story-grid > *, .process-item, .quote .wrap > *, .footer-grid > *');
+      targets.forEach(el=>{const siblings=[...el.parentElement.children],i=Math.min(Math.max(siblings.indexOf(el),0),4);el.classList.add('reveal-target');el.style.setProperty('--reveal-delay',`${i*75}ms`)});
+      body.classList.add('motion-ready');
+      const show=(el)=>el.classList.add('is-visible');
+      if(reduce) targets.forEach(show);
+      else if('IntersectionObserver' in window){
+        const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){show(entry.target);observer.unobserve(entry.target)}}),{threshold:.14,rootMargin:'0px 0px -8%'});
+        targets.forEach(el=>observer.observe(el));
+      }else targets.forEach(show);
+      const hero=document.querySelector('.hero');
+      requestAnimationFrame(()=>hero.classList.add('is-entered'));
+      const progress=document.querySelector('.scroll-progress');
+      const updateScroll=()=>{
+        const max=document.documentElement.scrollHeight-window.innerHeight;
+        progress.style.transform=`scaleX(${max>0?window.scrollY/max:0})`;
+        document.querySelector('.header').classList.toggle('is-scrolled',window.scrollY>20);
+      };
+      addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+      menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open)});
+      nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+      document.querySelectorAll('a[href$=".html"]').forEach(link=>link.addEventListener('click',event=>{
+        if(reduce||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();body.classList.add('is-leaving');setTimeout(()=>{window.location.href=link.href},650);
+      }));
+    })();
+  </script>
 </body></html>
